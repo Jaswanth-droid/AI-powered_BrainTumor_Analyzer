@@ -1,0 +1,145 @@
+CHENNAI INSTITUTE OF TECHNOLOGY
+DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING
+PROJECT-BASED LEARNING (PBL) REPORT
+Machine Learning (CS3505)
+[PROJECT TITLE]
+Submitted in partial fulfilment of the requirements for the
+Project-Based Learning component of Machine Learning
+Submitted by
+[Student Name 1 (Register No.)]
+[Student Name 2 (Register No.)]
+Under the guidance of
+[Faculty Name]
+[Designation, Department of CSE]
+
+[Month, Year]
+BONAFIDE CERTIFICATE
+This is to certify that the Project–Based Learning report titled “[PROJECT TITLE]” is a Bonafide record of work carried out by [Student Name(s), Register No(s).] of the Department of Computer Science and Engineering, Chennai Institute of Technology, as part of the continuous, mentor–guided Project-Based Learning (PBL) component of the Machine Learning course during the academic year [2026–2027]. This report reflects the team's work across the review cycles listed in Section 1 below, not a single end-of-term submission.
+Faculty Mentor	Head of Department
+
+Date:
+Submitted for the PBL evaluation held on [date].
+
+Faculty Mentor: ________________			PBL In–charge: _______________
+DECLARATION
+We declare that this Project-Based Learning report titled “[PROJECT TITLE]” reflects our own work carried out under the mentorship of [Faculty Name] across the PBL review cycle. All sources of information used have been duly acknowledged and cited.
+Team Members:
+[Name, Register No., Signature]
+[Name, Register No., Signature]
+PBL COURSE AND TEAM DETAILS
+Team Roles and Responsibilities
+ACKNOWLEDGEMENT
+We would like to thank [Faculty Mentor Name], [Designation], Department of Computer Science and Engineering, for mentoring this project across every review cycle of the PBL—from shaping our driving question in the early weeks to pushing us to test the final model properly before submission. The feedback we got after each review changed the direction of our work more than once, and the project is better for it. We're also grateful to [HOD Name], Head of the Department, for supporting the PBL structure itself, which gave us room to build something iteratively instead of rushing a single final version.
+ABSTRACT
+Guidance: 150–250 words, single paragraph. State the problem, the dataset/approach used, the ML technique, the key result (with a number), and the takeaway. Do not cite references here. 
+[Maximum 150-200 words]
+Keywords: [keyword 1, keyword 2, keyword 3, keyword 4, keyword 5:  Max 5 Keywords]
+TABLE OF CONTENTS
+LIST OF FIGURES
+Figure 1.1 [Title] ....................................................... [page]
+Figure 4.1 System architecture diagram ................... [page]
+Figure 6.1 [Result chart / confusion matrix] ............. [page]
+LIST OF TABLES
+Table 3.1 Weekly PBL progress log .......................... [page]
+Table 3.2 Hardware and software requirements ........ [page]
+Table 6.1 Model evaluation results ........................... [page]
+LIST OF ABBREVIATIONS
+Eg. ML — Machine Learning     CNN — Convolutional Neural Network     PBL — Project-Based Learning  : [Add others used in your report]
+CHAPTER 1: INTRODUCTION
+Suggested length: 1.5–2 pages
+1.1 Background
+Set the real-world context. What problem area does this sit in, and why does it matter? 2–3 short paragraphs, no citations dump — save the detailed literature for Chapter 2.
+1.2 Driving Question
+Guidance: PBL is organised around an open, investigable question rather than a fixed spec handed down at the start — that's the main difference from a Core Course Project. State the question your team set out to answer through the project, then narrow it to the specific task.
+[e.g. “Can we reliably predict <outcome> from <available data>, and how much does <a specific factor> affect that prediction?” Follow with 2–3 sentences narrowing this into a concrete, buildable ML task.]
+1.3 Objectives
+Guidance: List both technical and learning objectives — a PBL report is assessed on process and skill growth, not only the artefact. 4–6 bullets, each starting with an action verb.
+To [collect/preprocess] the [dataset name] for [task].
+To design, build, and iteratively refine a [model/algorithm] for [task].
+To evaluate model performance using [metric(s)] and justify design choices against results.
+To document weekly progress and mentor feedback through the PBL cycle.
+To reflect on the team's approach, division of work, and what the process taught each member.
+1.4 Scope and Limitations
+[State what the project does and does not cover — e.g. dataset size, deployment environment, generalisability. This protects you during viva: examiners probe unstated assumptions.]
+CHAPTER 2: CONCEPT EXPLORATION
+Suggested length: 2 pages
+Guidance: This is the theory component of the PBL, framed as exploration rather than a formal survey — what did the team read and learn before deciding on an approach? Summarise 5–8 sources (papers, credible technical write-ups, or standard algorithm documentation), organised by theme, ending with what your team chose to try and why.
+2.1 Related Approaches
+[Group prior approaches by technique or theme, e.g. 2.1.1 Classical ML approaches, 2.1.2 Deep learning approaches. For each, summarise the approach, dataset used, and reported result in 2–4 sentences — in your own words.]
+2.2 Summary Table
+2.3 What This Told Us
+[2–4 sentences: based on this exploration, which approach did the team decide to start with in Iteration 1 (Chapter 4), and why? This is the bridge from theory into the team's own build.]
+CHAPTER 3: PROJECT PLANNING AND TEAM ORGANISATION
+Suggested length: 1.5–2 pages
+Guidance: This chapter is unique to a PBL report as It shows the mentor-reviewed, week-by-week process behind the final result.
+3.1 Weekly PBL Progress Log
+Guidance: Update this table after every mentor review, not all at once at the end. Add or remove rows to match your actual PBL duration.
+3.2 Requirements
+[Dataset source, size, number of features/classes.]
+3.3 Feasibility
+[One short paragraph on why this is achievable within the PBL timeframe and available resources, given the weekly plan above.]
+CHAPTER 4: ITERATIVE DESIGN AND DEVELOPMENT
+Suggested length: 3–4 pages — this is the core PBL chapter
+Guidance: A PBL report instead shows the build-test-learn cycle — what you tried first, what the results or mentor feedback told you, and how that shaped the next iteration. Keep each iteration honest, including what didn't work.
+4.1 System Architecture
+[Insert a block diagram showing the end-to-end pipeline: data input → preprocessing → feature engineering → model → evaluation → output. Reference it as Figure 4.1 and describe each block in 1–2 sentences.]
+[Insert Figure 4.1 — System architecture diagram]
+4.2 Iteration 1 — Baseline
+[What was the simplest working version? Which algorithm, what data preprocessing, what result did it produce? What limitation or mentor feedback motivated the next iteration?]
+4.3 Iteration 2 — Refinement
+[What changed from Iteration 1 — different features, a different model, tuned hyperparameters, more data cleaning? What improved, and by how much? Add Iteration 3 as its own subsection if your team went through another cycle.]
+4.4 Final Approach
+[Describe the model/algorithm that the team converged on, with enough theory to show understanding: the core idea, key hyperparameters, and why it fits this problem — this is where the theory component is graded.]
+4.5 Training Procedure
+[Train-validation-test split, final hyperparameter values, number of epochs/iterations, loss function, optimizer, cross-validation strategy if used.]
+CHAPTER 5: IMPLEMENTATION
+Suggested length: 2–3 pages
+5.1 Module Description
+[Break the implementation into modules, e.g. Data Ingestion, Preprocessing, Model Training, Evaluation, Interface (if any). One short paragraph per module.]
+5.2 Key Code Snippets
+Guidance: Include only the 2–4 most important snippets (model definition, training loop, evaluation call) — not the entire script. Full code goes in the Appendix or a linked GitHub repository.
+# [Paste a short, essential code snippet here — use a monospace font]
+5.3 User Interface / Demo (if applicable)
+[Screenshot(s) of a simple UI, notebook output, or CLI demo, with a one-line caption for each.]
+CHAPTER 6: RESULTS AND DISCUSSION
+Suggested length: 3 pages
+6.1 Evaluation Metrics
+[State which metrics were used and why they fit this task, e.g. accuracy and F1-score for balanced classification, RMSE/MAE for regression, precision-recall for imbalanced data.]
+6.2 Results Across Iterations
+Guidance: Showing all iterations, not just the final number, is what makes the results section read as a PBL outcome.
+[Insert confusion matrix, ROC curve, loss curve, or comparison chart as Figure 6.1, with a caption.]
+6.3 Discussion
+[Interpret the results — don't just restate the numbers. Where did the model do well or poorly, and why (in terms of the data or the algorithm)? Explain what changed between iterations and why it mattered.]
+6.4 Limitations
+[Be honest about small dataset size, class imbalance, limited compute, or scope narrowing. Examiners rate this well when done candidly.]
+CHAPTER 7: TEAM REFLECTION AND LEARNING OUTCOMES
+Suggested length: 1.5–2 pages
+Guidance: In This chapter PBL specifically assesses the learning process and teamwork, not just the artefact. Write it honestly; generic reflection reads poorly to mentors who sat through the reviews.
+7.1 Individual Reflections
+Guidance: 2–4 sentences per member: what you personally worked on, one thing you learned, and one challenge you faced.
+[Name 1]: [reflection]
+[Name 2]: [reflection]
+[Name 3]: [reflection]
+7.2 Team Learning
+[What worked well in how the team divided work and made decisions? What would you do differently if you restarted this PBL cycle? Reference specific mentor feedback that changed your direction, if any.]
+7.3 Course Outcomes — Evidence Summary
+[For each CO listed in the front matter, give one line of concrete evidence from this project — e.g. (teamwork): weekly log in Table 3.1 shows task rotation across all three iterations.”]
+CHAPTER 8: CONCLUSION AND FUTURE SCOPE
+Suggested length: 1 page
+8.1 Conclusion
+[2–3 sentences restating what was built, the key result, and whether the objectives and driving question in Chapter 1 were addressed.]
+8.2 Future Scope
+[e.g. Scale to a larger dataset]
+[e.g. Try a different/ensemble model as a further iteration]
+[e.g. Deploy as a web app / mobile app]
+REFERENCES
+Guidance: Use IEEE numbered style, matching in-text citation numbers to this list, in order of first appearance. 8–15 references is typical for a small-scale PBL report. Include the dataset source as a reference too.
+[1] A. Author, “Title of paper,” Journal/Conference Name, vol. X, no. Y, pp. XX–XX, Year.
+[2] [Dataset source], “Dataset name,” [Repository], [Year]. [Online]. Available: [URL].
+[3] [Add remaining references in the same numbered format.]
+APPENDIX
+Guidance: Appendix pages do not count toward the 20-page limit. Use for full code listings, extra result tables, the complete weekly log, or a project GitHub/Colab link.
+A.1 Full source code: [GitHub/Colab link]
+A.2 Complete weekly PBL log (if longer than Table 3.1) and mentor sign-offs.
+A.3 Self and Peer Assessment
+Guidance: Many PBL courses require each member to rate their own and teammates' contribution — keep this in the appendix, not the main chapters.

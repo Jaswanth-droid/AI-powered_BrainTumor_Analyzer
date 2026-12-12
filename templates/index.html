@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan AI - Brain Tumor Detection & Risk Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        dark: {
+                            bg: '#0B0F19',
+                            card: '#111827',
+                            border: '#1F2937',
+                            accent: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top, #131d33 0%, #0b0f19 100%);
+            color: #F3F4F6;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.4);
+        }
+        .glow-danger {
+            box-shadow: 0 0 25px -5px rgba(239, 68, 68, 0.4);
+        }
+        .glow-success {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.4);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-7xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-gray-800">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg glow-effect">
+                    <i class="fa-solid fa-brain text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+                        NeuroScan <span class="text-cyan-400 font-extrabold text-sm uppercase px-2 py-0.5 rounded bg-cyan-950 border border-cyan-800">AI Diagnostic</span>
+                    </h1>
+                    <p class="text-xs md:text-sm text-gray-400">Deep Learning MRI Tumor Localization & Stroke Risk Prediction</p>
+                </div>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex items-center gap-2 p-1.5 rounded-xl bg-gray-900 border border-gray-800">
+                <button onclick="switchTab('tumor')" id="tab-tumor" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-cyan-500 text-white shadow-md">
+                    <i class="fa-solid fa-crosshairs"></i> Tumor Localization
+                </button>
+                <button onclick="switchTab('stroke')" id="tab-stroke" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-heart-pulse"></i> Stroke Risk Assessment
+                </button>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: BRAIN TUMOR DETECTION & LOCALIZATION -->
+        <!-- ============================================================ -->
+        <main id="view-tumor" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Upload & Controls -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Upload Box -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-upload text-cyan-400"></i> Upload MRI Scan
+                    </h2>
+                    
+                    <div id="drop-zone" class="border-2 border-dashed border-gray-700 hover:border-cyan-500 rounded-xl p-6 text-center cursor-pointer transition-all duration-200 bg-gray-900/50 group">
+                        <input type="file" id="file-input" class="hidden" accept="image/*">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-cyan-950/60 border border-cyan-800 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-300">Drag & drop MRI scan here</p>
+                        <p class="text-xs text-gray-500 mt-1">Supports JPG, PNG, DICOM-exported JPEG</p>
+                        <button class="mt-4 px-4 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 border border-gray-700">
+                            Browse Files
+                        </button>
+                    </div>
+
+                    <!-- Sample Quick Select -->
+                    <div class="mt-6 pt-4 border-t border-gray-800">
+                        <p class="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">Or Try Sample Scans:</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="loadSample('tumor_1')" class="px-3 py-2 text-xs font-medium rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-800/60 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-circle-exclamation text-red-400"></i> Tumor Scan 1
+                            </button>
+                            <button onclick="loadSample('tumor_2')" class="px-3 py-2 text-xs font-medium rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-800/60 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-circle-exclamation text-red-400"></i> Tumor Scan 2
+                            </button>
+                            <button onclick="loadSample('normal_1')" class="px-3 py-2 text-xs font-medium rounded-lg bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i> Normal Scan 1
+                            </button>
+                            <button onclick="loadSample('normal_2')" class="px-3 py-2 text-xs font-medium rounded-lg bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-circle-check text-emerald-400"></i> Normal Scan 2
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detection Summary Card -->
+                <div id="result-summary-card" class="glass-card rounded-2xl p-6 hidden">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Diagnostic Status</h3>
+                    
+                    <div id="status-badge" class="p-4 rounded-xl flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span id="status-icon" class="text-2xl"></span>
+                            <div>
+                                <h4 id="status-text" class="text-base font-bold"></h4>
+                                <p id="status-subtext" class="text-xs text-gray-400"></p>
+                            </div>
+                        </div>
+                        <span id="confidence-val" class="text-xl font-extrabold font-mono"></span>
+                    </div>
+
+                    <!-- Confidence Progress Bar -->
+                    <div class="space-y-1.5 mb-6">
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Tumor Probability</span>
+                            <span id="bar-pct">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div id="confidence-bar" class="h-full bg-cyan-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Spatial Coordinates & Metrics -->
+                    <div id="lesion-metrics" class="space-y-3 pt-3 border-t border-gray-800">
+                        <h4 class="text-xs font-bold text-gray-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-vector-square text-cyan-400"></i> Localized Cancer Regions
+                        </h4>
+                        <div id="boxes-container" class="space-y-2 text-xs">
+                            <!-- Box entries injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Image Viewer -->
+            <div class="lg:col-span-8">
+                <div class="glass-card rounded-2xl p-6 flex flex-col h-full">
+                    
+                    <!-- View Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-800">
+                        <div class="flex items-center gap-1.5 bg-gray-900 p-1 rounded-xl border border-gray-800 text-xs font-semibold">
+                            <button onclick="setImageMode('bounding_box')" id="btn-mode-box" class="px-3.5 py-1.5 rounded-lg bg-cyan-500 text-white transition">
+                                <i class="fa-solid fa-square-check mr-1"></i> Exact Bounding Box
+                            </button>
+                            <button onclick="setImageMode('heatmap')" id="btn-mode-heat" class="px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition">
+                                <i class="fa-solid fa-fire mr-1"></i> Thermal Heatmap
+                            </button>
+                            <button onclick="setImageMode('original')" id="btn-mode-orig" class="px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition">
+                                <i class="fa-solid fa-image mr-1"></i> Original Scan
+                            </button>
+                            <button onclick="setImageMode('panel')" id="btn-mode-panel" class="px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition">
+                                <i class="fa-solid fa-table-columns mr-1"></i> 3-Panel View
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="downloadActiveImage()" id="btn-download" class="hidden px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 border border-gray-700 flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-download"></i> Save Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Image Display Canvas Area -->
+                    <div class="relative flex-1 min-h-[420px] bg-black/60 rounded-xl border border-gray-800 flex items-center justify-center overflow-hidden group">
+                        
+                        <!-- Empty Placeholder -->
+                        <div id="empty-state" class="text-center p-8 text-gray-500">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-600">
+                                <i class="fa-solid fa-magnifying-glass-chart text-2xl"></i>
+                            </div>
+                            <h3 class="text-base font-semibold text-gray-400">No MRI Scan Loaded</h3>
+                            <p class="text-xs text-gray-600 mt-1 max-w-sm">Upload an MRI scan or click a sample on the left to run deep learning tumor detection & bounding box localization.</p>
+                        </div>
+
+                        <!-- Loading Spinner -->
+                        <div id="loading-state" class="hidden flex flex-col items-center justify-center gap-3">
+                            <div class="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin"></div>
+                            <p class="text-sm font-semibold text-cyan-400">Analyzing MRI & Extracting Lesion Coordinates...</p>
+                        </div>
+
+                        <!-- Active Image View -->
+                        <img id="main-image" class="hidden max-h-[520px] w-auto max-w-full object-contain rounded-lg shadow-2xl transition-all duration-300" alt="MRI Scan Result">
+                    </div>
+
+                    <!-- Footer Details -->
+                    <div id="image-footer" class="mt-4 pt-3 border-t border-gray-800 text-xs text-gray-500 flex justify-between items-center hidden">
+                        <span id="image-resolution-text">Original Resolution: --</span>
+                        <span class="text-cyan-400 font-medium">Model: MobileNetV3 Small (Transfer Learning)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: STROKE RISK ASSESSMENT -->
+        <!-- ============================================================ -->
+        <section id="view-stroke" class="hidden max-w-4xl mx-auto space-y-8">
+            <div class="glass-card rounded-2xl p-8">
+                <div class="mb-6 pb-4 border-b border-gray-800">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-heart-pulse text-red-500"></i> Stroke Risk Prediction Engine
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1">Calculates 10-year stroke probability based on clinical biomarkers using Balanced Random Forest.</p>
+                </div>
+
+                <form id="stroke-form" class="grid grid-cols-1 md:grid-cols-2 gap-6" onsubmit="calculateRisk(event)">
+                    
+                    <!-- Age -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Age: <span id="val-age" class="text-cyan-400 font-bold">50</span> yrs</label>
+                        <input type="range" id="input-age" min="1" max="100" value="50" class="w-full accent-cyan-500" oninput="document.getElementById('val-age').innerText = this.value">
+                    </div>
+
+                    <!-- Avg Glucose -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Avg. Glucose Level: <span id="val-glucose" class="text-cyan-400 font-bold">100</span> mg/dL</label>
+                        <input type="range" id="input-glucose" min="50" max="300" value="100" class="w-full accent-cyan-500" oninput="document.getElementById('val-glucose').innerText = this.value">
+                    </div>
+
+                    <!-- BMI -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Body Mass Index (BMI): <span id="val-bmi" class="text-cyan-400 font-bold">25.0</span></label>
+                        <input type="range" id="input-bmi" min="10" max="60" step="0.1" value="25.0" class="w-full accent-cyan-500" oninput="document.getElementById('val-bmi').innerText = this.value">
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Gender</label>
+                        <select id="input-gender" class="w-full px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-sm text-gray-200">
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+
+                    <!-- Hypertension -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Hypertension</label>
+                        <select id="input-hypertension" class="w-full px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-sm text-gray-200">
+                            <option value="0">No Hypertension</option>
+                            <option value="1">Diagnosed Hypertension</option>
+                        </select>
+                    </div>
+
+                    <!-- Heart Disease -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Heart Disease</label>
+                        <select id="input-heart" class="w-full px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-sm text-gray-200">
+                            <option value="0">No Heart Disease</option>
+                            <option value="1">Diagnosed Heart Disease</option>
+                        </select>
+                    </div>
+
+                    <!-- Smoking Status -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Smoking Status</label>
+                        <select id="input-smoking" class="w-full px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-sm text-gray-200">
+                            <option value="0">Never Smoked</option>
+                            <option value="1">Formerly Smoked</option>
+                            <option value="2">Currently Smokes</option>
+                        </select>
+                    </div>
+
+                    <!-- Residence Type -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-300">Residence Type</label>
+                        <select id="input-residence" class="w-full px-3.5 py-2 rounded-xl bg-gray-900 border border-gray-800 text-sm text-gray-200">
+                            <option value="1">Urban</option>
+                            <option value="0">Rural</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="md:col-span-2 pt-4">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm shadow-lg transition-all">
+                            Compute Stroke Probability
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Risk Results Modal / Container -->
+                <div id="risk-result" class="mt-8 pt-6 border-t border-gray-800 hidden">
+                    <div class="p-6 rounded-2xl bg-gray-900/80 border border-gray-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2 text-center md:text-left">
+                            <span id="risk-category-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+                            <h3 class="text-2xl font-bold text-white">Estimated Stroke Risk</h3>
+                            <p id="risk-recommendation" class="text-xs text-gray-400 max-w-lg"></p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span id="risk-score-display" class="text-4xl font-extrabold font-mono">0.0%</span>
+                            <span class="text-xs text-gray-500">Probability Score</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        let currentResult = null;
+        let activeMode = 'bounding_box';
+
+        // Tab Navigation
+        function switchTab(tab) {
+            const tumorTab = document.getElementById('tab-tumor');
+            const strokeTab = document.getElementById('tab-stroke');
+            const tumorView = document.getElementById('view-tumor');
+            const strokeView = document.getElementById('view-stroke');
+
+            if (tab === 'tumor') {
+                tumorTab.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-cyan-500 text-white shadow-md";
+                strokeTab.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-gray-400 hover:text-white";
+                tumorView.classList.remove('hidden');
+                strokeView.classList.add('hidden');
+            } else {
+                strokeTab.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-red-600 text-white shadow-md";
+                tumorTab.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-gray-400 hover:text-white";
+                tumorView.classList.add('hidden');
+                strokeView.classList.remove('hidden');
+            }
+        }
+
+        // Drag and Drop Handling
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-cyan-500', 'bg-cyan-950/20');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-cyan-500', 'bg-cyan-950/20');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-cyan-500', 'bg-cyan-950/20');
+            if (e.dataTransfer.files.length > 0) {
+                uploadImageFile(e.dataTransfer.files[0]);
+            }
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                uploadImageFile(e.target.files[0]);
+            }
+        });
+
+        // Load Sample Image
+        async function loadSample(sampleId) {
+            setLoading(true);
+            try {
+                const response = await fetch('/api/detect-tumor', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sample: sampleId })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    displayDetectionResult(data);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Request failed: ' + err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // Upload custom image
+        async function uploadImageFile(file) {
+            setLoading(true);
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/api/detect-tumor', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    displayDetectionResult(data);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Upload failed: ' + err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function setLoading(isLoading) {
+            const emptyState = document.getElementById('empty-state');
+            const loadingState = document.getElementById('loading-state');
+            const mainImage = document.getElementById('main-image');
+
+            if (isLoading) {
+                emptyState.classList.add('hidden');
+                loadingState.classList.remove('hidden');
+                mainImage.classList.add('hidden');
+            } else {
+                loadingState.classList.add('hidden');
+            }
+        }
+
+        // Display results on UI
+        function displayDetectionResult(data) {
+            currentResult = data;
+            const summaryCard = document.getElementById('result-summary-card');
+            const statusBadge = document.getElementById('status-badge');
+            const statusIcon = document.getElementById('status-icon');
+            const statusText = document.getElementById('status-text');
+            const statusSubtext = document.getElementById('status-subtext');
+            const confidenceVal = document.getElementById('confidence-val');
+            const confidenceBar = document.getElementById('confidence-bar');
+            const barPct = document.getElementById('bar-pct');
+            const boxesContainer = document.getElementById('boxes-container');
+            const downloadBtn = document.getElementById('btn-download');
+            const footer = document.getElementById('image-footer');
+            const resText = document.getElementById('image-resolution-text');
+
+            summaryCard.classList.remove('hidden');
+            downloadBtn.classList.remove('hidden');
+            footer.classList.remove('hidden');
+            resText.innerText = `Original Scan Resolution: ${data.image_dimensions.width} x ${data.image_dimensions.height} px`;
+
+            if (data.tumor_detected) {
+                statusBadge.className = "p-4 rounded-xl flex items-center justify-between mb-4 bg-red-950/60 border border-red-800 text-red-200 glow-danger";
+                statusIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i>`;
+                statusText.innerText = "Cancerous Tumor Detected";
+                statusSubtext.innerText = `${data.bounding_boxes.length} lesion region(s) localized`;
+                confidenceVal.innerText = `${data.tumor_confidence}%`;
+                confidenceVal.className = "text-xl font-extrabold font-mono text-red-400";
+                confidenceBar.style.width = `${data.tumor_confidence}%`;
+                confidenceBar.className = "h-full bg-red-500 rounded-full transition-all duration-500";
+                barPct.innerText = `${data.tumor_confidence}% Tumor`;
+
+                // Render Bounding Box Table
+                boxesContainer.innerHTML = data.bounding_boxes.map(box => `
+                    <div class="p-2.5 rounded-lg bg-gray-900 border border-gray-800 flex justify-between items-center">
+                        <span class="font-bold text-red-400 flex items-center gap-1">
+                            <i class="fa-solid fa-crosshairs text-xs"></i> Lesion #${box.id}
+                        </span>
+                        <span class="text-gray-300 font-mono">Box: [x:${box.x}, y:${box.y}, w:${box.width}, h:${box.height}]</span>
+                        <span class="text-gray-400 font-mono">Area: ${box.area_px} px</span>
+                    </div>
+                `).join('');
+            } else {
+                statusBadge.className = "p-4 rounded-xl flex items-center justify-between mb-4 bg-emerald-950/60 border border-emerald-800 text-emerald-200 glow-success";
+                statusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+                statusText.innerText = "Normal (No Tumor)";
+                statusSubtext.innerText = "Brain structures appear healthy";
+                confidenceVal.innerText = `${data.normal_confidence}%`;
+                confidenceVal.className = "text-xl font-extrabold font-mono text-emerald-400";
+                confidenceBar.style.width = `${data.normal_confidence}%`;
+                confidenceBar.className = "h-full bg-emerald-500 rounded-full transition-all duration-500";
+                barPct.innerText = `${data.normal_confidence}% Healthy`;
+
+                boxesContainer.innerHTML = `
+                    <div class="p-2.5 rounded-lg bg-gray-900 border border-gray-800 text-emerald-400 text-center font-medium">
+                        No pathological lesions localized.
+                    </div>
+                `;
+            }
+
+            // Set default view mode to bounding box
+            setImageMode('bounding_box');
+        }
+
+        // Image Mode Switcher
+        function setImageMode(mode) {
+            activeMode = mode;
+            if (!currentResult) return;
+
+            const mainImage = document.getElementById('main-image');
+            mainImage.src = currentResult.images[mode];
+            mainImage.classList.remove('hidden');
+
+            const modes = ['box', 'heat', 'orig', 'panel'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`btn-mode-${m}`);
+                btn.className = "px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition";
+            });
+
+            const activeBtn = document.getElementById(`btn-mode-${mode === 'bounding_box' ? 'box' : mode === 'heatmap' ? 'heat' : mode === 'original' ? 'orig' : 'panel'}`);
+            if (activeBtn) {
+                activeBtn.className = "px-3.5 py-1.5 rounded-lg bg-cyan-500 text-white transition";
+            }
+        }
+
+        // Download currently viewed image
+        function downloadActiveImage() {
+            if (!currentResult) return;
+            const a = document.createElement('a');
+            a.href = currentResult.images[activeMode];
+            a.download = `mri_${activeMode}_output.jpg`;
+            a.click();
+        }
+
+        // Stroke Risk Form Submission
+        async function calculateRisk(e) {
+            e.preventDefault();
+            const payload = {
+                age: document.getElementById('input-age').value,
+                avg_glucose: document.getElementById('input-glucose').value,
+                bmi: document.getElementById('input-bmi').value,
+                gender: document.getElementById('input-gender').value,
+                hypertension: document.getElementById('input-hypertension').value,
+                heart_disease: document.getElementById('input-heart').value,
+                smoking_status: document.getElementById('input-smoking').value,
+                residence_type: document.getElementById('input-residence').value
+            };
+
+            try {
+                const res = await fetch('/api/predict-risk', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    const resultContainer = document.getElementById('risk-result');
+                    const badge = document.getElementById('risk-category-badge');
+                    const score = document.getElementById('risk-score-display');
+                    const rec = document.getElementById('risk-recommendation');
+
+                    resultContainer.classList.remove('hidden');
+                    score.innerText = `${data.risk_percentage}%`;
+                    score.style.color = data.color;
+                    badge.innerText = data.category;
+                    badge.style.backgroundColor = data.color + '33';
+                    badge.style.color = data.color;
+                    badge.style.borderColor = data.color;
+                    rec.innerText = data.recommendation;
+                }
+            } catch (err) {
+                alert('Risk calculation failed: ' + err.message);
+            }
+        }
+    </script>
+</body>
+</html>
